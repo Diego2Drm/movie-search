@@ -1,0 +1,65 @@
+@use '../../../styles//varibles' as *;
+
+.content__card {
+  width: 90%;
+  margin: 3rem auto;
+  border: .5rem solid $neutral-dark-gray;
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 0 2rem $neutral-dark-gray;
+}
+
+.content__card-figure {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.content__card-title {
+  font-size: 2.5rem;
+  color: $soft-white;
+  font-weight: bold;
+  font-style: italic;
+  margin-block: 1rem;
+}
+
+.content__card-list {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  flex-wrap: wrap;
+  margin-block: 2rem;
+
+  li {
+    background: #01017a;
+    padding: .5rem 1rem;
+    border-radius: 10%;
+    color: $light-gray;
+    font-size: 1.6rem;
+    text-align: center;
+  }
+}
+
+.content__card-plot {
+  color: $light-gray;
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+.content__card-info {
+  margin-block: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.content__card-director,
+.content__card-writes,
+.content__card-stars,
+.content__card-rating {
+  font-size: 1.6rem;
+
+  span {
+    color: $light-gray;
+  }
+}
