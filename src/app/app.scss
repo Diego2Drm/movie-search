@@ -1,0 +1,58 @@
+@use '../styles//varibles' as *;
+
+.container {
+  position: relative;
+}
+
+.content__hero {
+  width: 100%;
+}
+
+.content__hero-mobile {
+  width: 100%;
+  height: 25rem;
+  object-fit: fill;
+}
+
+.content__hero-title {
+  position: absolute;
+  top: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 5rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, $sky-blue, $vibrant-red, $electric-blue);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.content_input {
+  position: absolute;
+  bottom: -1rem;
+  left: 50%;
+  transform: translate(-50%);
+  ;
+}
+
+.content__input-icon {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  transform: translateY(-50%);
+}
+
+.content__input-text {
+  padding: 1rem 3rem;
+  padding-inline-start: 3.5rem;
+  width: 30rem;
+  background: $neutral-dark-gray;
+  border: none;
+  border-radius: 1rem;
+  color: $soft-white;
+  font-size: 1.3rem;
+  text-transform: capitalize;
+}
+
+.content__input-text:focus {
+  outline: 2px solid$teal;
+}
