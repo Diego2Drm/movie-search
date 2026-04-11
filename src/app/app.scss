@@ -26,12 +26,12 @@
   -webkit-text-fill-color: transparent;
 }
 
-.content_input {
+.form__container {
   position: absolute;
   bottom: -1rem;
   left: 50%;
   transform: translate(-50%);
-  ;
+  display: flex;
 }
 
 .content__input-icon {
@@ -47,12 +47,35 @@
   width: 30rem;
   background: $neutral-dark-gray;
   border: none;
-  border-radius: 1rem;
+  border-radius: 1rem 0rem 0rem 1rem;
   color: $soft-white;
   font-size: 1.3rem;
   text-transform: capitalize;
 }
 
 .content__input-text:focus {
-  outline: 2px solid$teal;
+  outline: 2px solid $teal;
+}
+
+.form__container-btn{
+  background: $teal;
+  padding: .5rem;
+  border: none;
+  border-radius: 0rem 1rem 1rem 0rem;
+  cursor: pointer;
+  color: $neutral-dark-gray;
+  font-weight: bold;
+  transition: all 300ms ease-in-out;
+  &:hover{
+    background: $electric-blue;
+  }
+}
+
+.input__invalid{
+  position: absolute;
+  bottom: -3rem;
+  color: $vibrant-red;
+  left: 50%;
+  transform: translate(-50%);
+  font-size: 1.6rem;
 }

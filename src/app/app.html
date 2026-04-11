@@ -5,12 +5,28 @@
       <figcaption class="content__hero-title">OMDb</figcaption>
     </figure>
 
-    <label for="movie" class="content_input">
-      <span class="content__input-icon">
-        <img src="/icon-search.svg" alt="icon-search">
-      </span>
-      <input type="search" id="movie" class="content__input-text" placeholder="Search movie">
-    </label>
+    <form [formGroup]="form" (submit)="handleSubmit()" class="form__container">
+
+      <label for="movie" class="content__input">
+        <span class="content__input-icon">
+          <img src="/icon-search.svg" alt="icon-search">
+        </span>
+        <input type="search" id="movie" class="content__input-text" placeholder="Search movie"
+          formControlName="titleMovie">
+      </label>
+
+      <button class="form__container-btn">search</button>
+    </form>
+
+    @if (form.get('titleMovie')?.invalid && form.get('titleMovie')?.touched ) {
+    @if (form.get('titleMovie')?.errors?.['required']) {
+    <span class="input__invalid">Title is required</span>
+    }
+    }
+
+
+
+
   </div>
 
   <app-card-component></app-card-component>
