@@ -1,39 +1,36 @@
 <section class="content__card">
   <figure class="content__card-figure">
-    <img
-      src="https://m.media-amazon.com/images/M/MV5BNWI0Y2NkOWEtMmM2OC00MjQ3LWI1YzItZGQxYzQ3NzI4NWZmXkEyXkFqcGc@._V1_SX300.jpg"
-      alt="image-preview">
+    <img src={{movie()?.poster}} alt={{movie()?.title}}>
   </figure>
 
-  <h2 class="content__card-title">Avatar: The Way of Water</h2>
+  <h2 class="content__card-title">{{movie()?.title}}</h2>
 
   <ul class="content__card-list">
-    <li>Actions</li>
-    <li>Adventure</li>
-    <li>Fantasy</li>
+    @for (genre of movie()?.genre?.split(','); track genre) {
+    <li>{{genre}}</li>
+    }
   </ul>
 
   <p class="content__card-plot">
-    Jake Sully lives with his newfound family formed on the extrasolar moon Pandora. Once a familiar threat returns to
-    finish what was previously started, Jake must work with Neytiri and the army of the Na'vi race to protect their
-    home.
+    {{movie()?.plot}}
   </p>
 
   <div class="content__card-info">
     <p class="content__card-director">
-      <span>Director: </span>James Cameron
+      <span>Director: </span>{{movie()?.director}}
     </p>
 
     <p class="content__card-writes">
-      <span>Writers: </span>James Cameron
+      <span>Writers: </span>{{movie()?.writers}}
     </p>
 
     <p class="content__card-stars">
-      <span>Stars: </span>Sam Worthington
+      <span>Stars: </span>{{movie()?.actors}}
     </p>
 
     <p class="content__card-rating">
-      <span class="rating">IMDb Rating:</span> 7.6/10<span class="votes">(661,497 votes)</span>
+      <span class="rating">IMDb Rating:</span> {{movie()?.imdbRating}}<span class="votes">({{movie()?.imdbVotes}}
+        votes)</span>
     </p>
   </div>
 </section>

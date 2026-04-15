@@ -1,0 +1,24 @@
+@use '../../../styles/varibles' as *;
+
+.container {
+  width: 80%;
+  margin: 6rem auto;
+  border: .3rem solid $electric-blue;
+  border-radius: 1rem;
+  padding: 1rem;
+}
+
+.container__title{
+  font-size: 5rem;
+  font-style: italic;
+}
+.container__text{
+  font-size: 3rem;
+  font-style: italic;
+}
+.container__icon{
+  font-size: 10rem;
+  text-align: center;
+  color: $electric-blue;
+  filter: drop-shadow(.5rem .5rem #fff);
+}

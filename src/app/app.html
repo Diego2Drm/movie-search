@@ -19,15 +19,17 @@
     </form>
 
     @if (form.get('titleMovie')?.invalid && form.get('titleMovie')?.touched ) {
-    @if (form.get('titleMovie')?.errors?.['required']) {
-    <span class="input__invalid">Title is required</span>
-    }
-    }
-
-
-
-
+      @if (form.get('titleMovie')?.errors?.['required']) {
+      <span class="input__invalid">Title is required</span>
+    }}
+      
   </div>
 
-  <app-card-component></app-card-component>
+  @if (movieSearch()) {
+  <app-card-component [movie]="movieSearch()"></app-card-component>
+  } @else {
+  <app-empty-card-component />
+  }
+
+
 </main>

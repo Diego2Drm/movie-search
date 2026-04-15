@@ -1,16 +1,23 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms'
 import { CardComponent } from "./components/card-component/card-component";
+import { MovieServices } from './services/movie-services';
+import type { Movie } from './interface/movie-interface';
+import { EmptyCardComponent } from './components/empty-card-component/empty-card-component';
 
 @Component({
   selector: 'app-root',
-  imports: [ReactiveFormsModule, CardComponent],
+  imports: [ReactiveFormsModule, CardComponent, EmptyCardComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App {
   protected readonly title = signal('movie-search');
-  // titleMovie = signal<string>('');
+  movieService = inject(MovieServices)
+
+  movieSearch = signal<Movie | null>(null)
+
+  constructor() { }
 
   form = new FormGroup({
     titleMovie: new FormControl('', {
@@ -22,9 +29,6 @@ export class App {
   handleSubmit() {
     const titleMovie = this.form.value.titleMovie?.trim() ?? '';
     if (!titleMovie) return;
-
-    console.log(titleMovie);
     this.form.reset()
   }
-
 }

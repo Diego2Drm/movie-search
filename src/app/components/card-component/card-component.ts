@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { Movie } from '../../interface/movie-interface';
 
 @Component({
   selector: 'app-card-component',
@@ -8,4 +9,5 @@ import { Component } from '@angular/core';
 })
 export class CardComponent {
 
+  movie = input.required<Movie | null>();
 }
