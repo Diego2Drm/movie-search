@@ -18,15 +18,21 @@
       <button class="form__container-btn">search</button>
     </form>
 
-    @if (form.get('titleMovie')?.invalid && form.get('titleMovie')?.touched ) {
+    <div class="content__errors">
+      @if (form.get('titleMovie')?.invalid && form.get('titleMovie')?.touched ) {
       @if (form.get('titleMovie')?.errors?.['required']) {
       <span class="input__invalid">Title is required</span>
-    }}
-      
+      }}
+
+      @if (movieService.movieExists()) {
+      <p class="movie__notfound">Movie Not Found</p>
+      }
+    </div>
+
   </div>
 
-  @if (movieSearch()) {
-  <app-card-component [movie]="movieSearch()"></app-card-component>
+  @if (movieService.movieSearch()) {
+  <app-card-component [movie]="movieService.movieSearch()"></app-card-component>
   } @else {
   <app-empty-card-component />
   }

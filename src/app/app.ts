@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms'
 import { CardComponent } from "./components/card-component/card-component";
 import { MovieServices } from './services/movie-services';
@@ -15,9 +15,14 @@ export class App {
   protected readonly title = signal('movie-search');
   movieService = inject(MovieServices)
 
-  movieSearch = signal<Movie | null>(null)
+  // movieSearch = signal<Movie | null>(null)
 
-  constructor() { }
+  // constructor() {
+  //   // this.movieSearch.set(this.movieService.movieSearch())
+  //   effect(() => {
+  //     console.log(this.movieService.movieSearch())
+  //   })
+  // }
 
   form = new FormGroup({
     titleMovie: new FormControl('', {
@@ -29,6 +34,7 @@ export class App {
   handleSubmit() {
     const titleMovie = this.form.value.titleMovie?.trim() ?? '';
     if (!titleMovie) return;
+    this.movieService.loadMovieSearch(titleMovie)
     this.form.reset()
   }
 }
