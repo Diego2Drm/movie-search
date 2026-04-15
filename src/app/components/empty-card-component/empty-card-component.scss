@@ -8,17 +8,27 @@
   padding: 1rem;
 }
 
-.container__title{
+.container__title {
   font-size: 5rem;
   font-style: italic;
 }
-.container__text{
+
+.container__text {
   font-size: 3rem;
   font-style: italic;
 }
-.container__icon{
+
+.container__icon {
   font-size: 10rem;
   text-align: center;
   color: $electric-blue;
   filter: drop-shadow(.5rem .5rem #fff);
+}
+
+@media(min-width: 768px) {
+  .container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 }

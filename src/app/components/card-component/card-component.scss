@@ -63,3 +63,34 @@
     color: $light-gray;
   }
 }
+
+@media (min-width: 768px) {
+  .content__card {
+    display: flex;
+  }
+
+  .content__card-title {
+    font-size: 4rem;
+  }
+
+  .content__card-list {
+    li {
+      font-size: 1.6rem;
+    }
+  }
+
+  .content__card-plot {
+    font-size: 1.8rem;
+    text-align: start;
+  }
+
+
+
+  .content__card-director,
+  .content__card-writes,
+  .content__card-stars,
+  .content__card-rating {
+    font-size: 1.8rem;
+  }
+
+}

@@ -3,34 +3,36 @@
     <img src={{movie()?.poster}} alt={{movie()?.title}}>
   </figure>
 
-  <h2 class="content__card-title">{{movie()?.title}}</h2>
+  <div>
+    <h2 class="content__card-title">{{movie()?.title}}</h2>
 
-  <ul class="content__card-list">
-    @for (genre of movie()?.genre?.split(','); track genre) {
-    <li>{{genre}}</li>
-    }
-  </ul>
+    <ul class="content__card-list">
+      @for (genre of movie()?.genre?.split(','); track genre) {
+      <li>{{genre}}</li>
+      }
+    </ul>
 
-  <p class="content__card-plot">
-    {{movie()?.plot}}
-  </p>
-
-  <div class="content__card-info">
-    <p class="content__card-director">
-      <span>Director: </span>{{movie()?.director}}
+    <p class="content__card-plot">
+      {{movie()?.plot}}
     </p>
 
-    <p class="content__card-writes">
-      <span>Writers: </span>{{movie()?.writers}}
-    </p>
+    <div class="content__card-info">
+      <p class="content__card-director">
+        <span>Director: </span>{{movie()?.director}}
+      </p>
 
-    <p class="content__card-stars">
-      <span>Stars: </span>{{movie()?.actors}}
-    </p>
+      <p class="content__card-writes">
+        <span>Writers: </span>{{movie()?.writers}}
+      </p>
 
-    <p class="content__card-rating">
-      <span class="rating">IMDb Rating:</span> {{movie()?.imdbRating}}<span class="votes">({{movie()?.imdbVotes}}
-        votes)</span>
-    </p>
+      <p class="content__card-stars">
+        <span>Stars: </span>{{movie()?.actors}}
+      </p>
+
+      <p class="content__card-rating">
+        <span class="rating">IMDb Rating:</span> {{movie()?.imdbRating}}<span class="votes">({{movie()?.imdbVotes}}
+          votes)</span>
+      </p>
+    </div>
   </div>
 </section>

@@ -86,3 +86,21 @@
   color: $vibrant-red;
   font-size: 1.6rem;
 }
+
+.author-info {
+  text-align: center;
+  font-size: 1.6rem;
+  margin-block-end: 2rem;
+  color: aliceblue;
+
+  a {
+    color: aliceblue;
+  }
+}
+
+@media (min-width: 768px) {
+  .content__hero-title {
+    top: 5rem;
+    font-size: 8rem;
+  }
+}
